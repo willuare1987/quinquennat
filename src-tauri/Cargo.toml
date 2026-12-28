@@ -1,0 +1,22 @@
+[package]
+name = "quinquennat"
+version = "0.5.0"
+description = "Quinquennat — Simulation politique et économique temps réel"
+authors = ["Quinquennat Contributors"]
+edition = "2021"
+
+[lib]
+name = "quinquennat_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+serde_json = "1"
+
+[profile.release]
+strip = true

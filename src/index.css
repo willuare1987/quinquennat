@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --canvas-bg: #f4f6fb;
+    --surface-lowest: #ffffff;
+    --surface-low: #ecf1fa;
+    --surface-mid: #e3eaf6;
+    --surface-high: #dae3f2;
+    --surface-highest: #d1dcee;
+    --ink-main: #0b1c30;
+    --ink-secondary: #434655;
+    --ink-muted: #667085;
+    --outline: #747686;
+    --outline-variant: #c4c5d7;
+    --primary: #0037b0;
+    --primary-hover: #002b8a;
+    --primary-container: #dce1ff;
+    --on-primary-container: #001551;
+    --secondary: #ba0035;
+    --secondary-container: #ffdada;
+    --on-secondary-container: #40000c;
+    --tertiary: #7f2500;
+    --tertiary-container: #ffdbcf;
+    --on-tertiary-container: #390c00;
+    --emerald: #0e7a53;
+    --emerald-container: #d6f3e7;
+    --amber: #9a6300;
+    --amber-container: #fdefd2;
+  }
+
+  body {
+    font-family: 'Radio Canada Big', system-ui, -apple-system, sans-serif;
+    background-color: var(--canvas-bg);
+    color: var(--ink-main);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: 'Red Hat Display', system-ui, -apple-system, sans-serif;
+}
+
+.font-editorial {
+  font-family: 'Red Hat Display', system-ui, -apple-system, sans-serif;
+}
+
+.font-gazette {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+}
+
+.font-data {
+  font-family: 'Red Hat Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.sculpted-card {
+  box-shadow:
+    0 18px 40px -14px rgba(11, 28, 48, 0.11),
+    0 2px 6px rgba(11, 28, 48, 0.04);
+}
+
+.sculpted-pill {
+  box-shadow:
+    0 6px 18px -6px rgba(11, 28, 48, 0.1),
+    0 1px 3px rgba(11, 28, 48, 0.04);
+}
+
+.surface-panel {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(196, 197, 215, 0.55);
+  box-shadow:
+    0 12px 32px -10px rgba(11, 28, 48, 0.12),
+    0 1px 3px rgba(11, 28, 48, 0.05);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow:
+    0 10px 24px -8px rgba(0, 55, 176, 0.42),
+    0 2px 5px rgba(11, 28, 48, 0.08);
+  transition: background-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  box-shadow:
+    0 12px 28px -8px rgba(0, 55, 176, 0.52),
+    0 2px 6px rgba(11, 28, 48, 0.1);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.tab-pill {
+  border-radius: 9999px;
+  background-color: var(--surface-lowest);
+  color: var(--ink-secondary);
+  border: 1px solid rgba(196, 197, 215, 0.5);
+  box-shadow: 0 3px 10px -4px rgba(11, 28, 48, 0.08);
+  transition: color 130ms ease, background-color 130ms ease, border-color 130ms ease, box-shadow 130ms ease;
+}
+.tab-pill:hover {
+  background-color: var(--surface-low);
+  color: var(--ink-main);
+}
+.tab-pill-active {
+  border-radius: 9999px;
+  background-color: var(--primary);
+  color: #ffffff;
+  border: 1px solid var(--primary);
+  box-shadow: 0 6px 16px -6px rgba(0, 55, 176, 0.45);
+}
+
+/* Liseré tricolore institutionnel fin */
+.tricolor-rule {
+  height: 3px;
+  background: linear-gradient(90deg, #0037b0 0%, #0037b0 33.33%, #ffffff 33.33%, #ffffff 66.66%, #ba0035 66.66%, #ba0035 100%);
+}
+
+/* Océan minéral lumineux & grille cartographique architecturale */
+.map-paper-texture {
+  background-color: #e8eef8;
+  background-image:
+    radial-gradient(circle at 50% 44%, #f4f7fc 0%, #e4ecf8 60%, #d8e3f3 100%),
+    repeating-linear-gradient(0deg, rgba(11, 28, 48, 0.04) 0px, rgba(11, 28, 48, 0.04) 1px, transparent 1px, transparent 48px),
+    repeating-linear-gradient(90deg, rgba(11, 28, 48, 0.04) 0px, rgba(11, 28, 48, 0.04) 1px, transparent 1px, transparent 48px);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes float-up-fade {
+  0% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.animate-dash-flow {
+  animation: dash-flow 1.3s linear infinite;
+}
+
+.animate-float-up {
+  animation: float-up-fade 1.15s ease-out forwards;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-low);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--outline);
+}

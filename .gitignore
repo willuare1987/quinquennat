@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+tsconfig.tsbuildinfo
+src-tauri/target/
+src-tauri/gen/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.sig
+*.log
+.DS_Store
+Thumbs.db
